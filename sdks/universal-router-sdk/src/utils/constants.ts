@@ -744,6 +744,34 @@ export const CHAIN_CONFIGS: { [key: number]: ChainConfig } = {
     },
     swapProxy: SWAP_PROXY_DEPLOY_ADDRESS,
   },
+  // Japan Open Chain testnet / mainnet: x-swap's Universal Router v1.4.3. The x-swap web app already swaps
+  // through it with universal-router-sdk 2.2.0 (the v1.2 encoding), so it is listed as V1_2.
+  // Universal Router v2.1 (V4_SWAP) is not deployed on these chains yet (x-gate-project/x-swap-ui#125).
+  // When it is, list it as V2_0, not V2_1_1: x-gate-project/x-swap-universal-router embeds v4-periphery
+  // 3779387, whose swap params have no minHopPriceX36 field, i.e. the V2_0 ABI.
+  // No SwapProxy is deployed on JOC.
+  // jocTestnet
+  [10081]: {
+    weth: '0x8B85219c0767Ce4FA5ae5944d71aB4a3De27090d',
+    nativeErc20BalanceAlias: false,
+    routerConfigs: {
+      [UniversalRouterVersion.V1_2]: {
+        address: '0x13F8f8b4072b6b357D9bfFbaE0989DE9AE63A484',
+        creationBlock: 14726942,
+      },
+    },
+  },
+  // jocMainnet
+  [81]: {
+    weth: '0x03527b82f384184097295fc60be0B59B8FE06E00',
+    nativeErc20BalanceAlias: false,
+    routerConfigs: {
+      [UniversalRouterVersion.V1_2]: {
+        address: '0x3BE964818eF0505e0b126673926224f921379E8A',
+        creationBlock: 21612740,
+      },
+    },
+  },
 }
 
 export const UNIVERSAL_ROUTER_ADDRESS = (version: UniversalRouterVersion, chainId: number): string => {

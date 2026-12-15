@@ -233,6 +233,33 @@ describe('Universal Router Constants', () => {
     })
   })
 
+  describe('Japan Open Chain', () => {
+    it('should return the x-swap Universal Router v1.4.3 as V1_2', () => {
+      expect(UNIVERSAL_ROUTER_ADDRESS(UniversalRouterVersion.V1_2, 10081)).to.equal(
+        '0x13F8f8b4072b6b357D9bfFbaE0989DE9AE63A484'
+      )
+      expect(UNIVERSAL_ROUTER_ADDRESS(UniversalRouterVersion.V1_2, 81)).to.equal(
+        '0x3BE964818eF0505e0b126673926224f921379E8A'
+      )
+      expect(UNIVERSAL_ROUTER_CREATION_BLOCK(UniversalRouterVersion.V1_2, 10081)).to.equal(14726942)
+      expect(UNIVERSAL_ROUTER_CREATION_BLOCK(UniversalRouterVersion.V1_2, 81)).to.equal(21612740)
+    })
+
+    it('should return WJOCT and WJOC', () => {
+      expect(WETH_ADDRESS(10081)).to.equal('0x8B85219c0767Ce4FA5ae5944d71aB4a3De27090d')
+      expect(WETH_ADDRESS(81)).to.equal('0x03527b82f384184097295fc60be0B59B8FE06E00')
+    })
+
+    it('should throw for router versions not deployed on JOC', () => {
+      for (const chainId of [10081, 81]) {
+        expect(() => UNIVERSAL_ROUTER_ADDRESS(UniversalRouterVersion.V2_0, chainId)).to.throw(
+          `Universal Router version ${UniversalRouterVersion.V2_0} not deployed on chain ${chainId}`
+        )
+        expect(() => SWAP_PROXY_ADDRESS(chainId)).to.throw(`SwapProxy not configured for chain ${chainId}`)
+      }
+    })
+  })
+
   describe('SWAP_PROXY_ADDRESS', () => {
     it('should return the Ink SwapProxy address', () => {
       expect(SWAP_PROXY_ADDRESS(57073)).to.equal('0x0000000085E102724e78eCd2F45DC9cA239Affad')

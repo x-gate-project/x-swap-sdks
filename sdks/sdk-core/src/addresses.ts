@@ -72,6 +72,8 @@ export const V2_FACTORY_ADDRESSES: AddressMap = {
   [ChainId.ROBINHOOD]: '0x8bceaa40b9acdfaedf85adf4ff01f5ad6517937f',
   [ChainId.INK]: '0xfe57a6ba1951f69ae2ed4abe23e0f095df500c04',
   [ChainId.ELYSIUM]: '0xBbBcC62853a5fA27b93d6Bab3E6F7ce841E25Df2',
+  [ChainId.JOC_TESTNET]: '0x43bFE3948b41B045261E5A697bbfad00d8328130',
+  [ChainId.JOC_MAINNET]: '0x936e3Dc5F46a0fE1BdE6dB255e97B88fB675fEC2',
 }
 /**
  * @deprecated use V2_ROUTER_ADDRESSES instead
@@ -102,6 +104,8 @@ export const V2_ROUTER_ADDRESSES: AddressMap = {
   [ChainId.ARC]: '0x1f7d7550b1b028f7571e69a784071f0205fd2efa',
   [ChainId.ROBINHOOD]: '0x89e5db8b5aa49aa85ac63f691524311aeb649eba',
   [ChainId.ELYSIUM]: '0xE783DE89a7F0408687f051e3E6D0BEb62719EbAd',
+  [ChainId.JOC_TESTNET]: '0x1b84c21f79430d14B8c83f65a4F79E77fce6804E',
+  [ChainId.JOC_MAINNET]: '0x08D6AF48277f6C69709959F3f0034b4deD7b29Fd',
 }
 
 // Networks that share most of the same addresses i.e. Mainnet, Goerli, Optimism, Arbitrum, Polygon
@@ -596,6 +600,31 @@ const ELYSIUM_ADDRESSES: ChainAddresses = {
   v4QuoterAddress: '0x379F556c5a748BD7Cc9baF0F7A344094Ac1814f5',
 }
 
+// Japan Open Chain (x-swap V2/V3 deployments).
+// V4 is not deployed on JOC testnet / mainnet yet: both chains lack the Cancun opcodes V4 needs
+// (x-gate-project/x-swap-ui#114). Fill v4PoolManagerAddress, v4PositionManagerAddress, v4StateView and
+// v4QuoterAddress after the deploy (x-gate-project/x-swap-ui#125, #126). Until then, V4 helpers have no
+// addresses for these chains, so they cannot route through V4 here.
+const JOC_TESTNET_ADDRESSES: ChainAddresses = {
+  v3CoreFactoryAddress: '0x5B7be42E224C3d800aa0d1a2422f8a46691d0Eb8',
+  multicallAddress: '0xa45D72c93C684b920Acd6d19C2711986145E7190',
+  quoterAddress: '0x821E3d24071b3305dbaccDA214828C173e01E9aB',
+  v3MigratorAddress: '0x34946C1187979BDD1ec687D495d6a28AE0aEC5Dc',
+  nonfungiblePositionManagerAddress: '0x66dd6657F93B2E52c785537DBDDe6Fc0be578F7d',
+  tickLensAddress: '0xc74a423E2007c892dEaE1d0be2E2994154Fe4225',
+  swapRouter02Address: '0x09814928595C957127C44f05B6AE7e27f032d288',
+}
+
+const JOC_MAINNET_ADDRESSES: ChainAddresses = {
+  v3CoreFactoryAddress: '0x20A49214692A43CF6223b119385af63a21BdF4F7',
+  multicallAddress: '0x074d996E6ecb7eE48A225E2F126e1A6917b7dA26',
+  quoterAddress: '0x0F1f1a4e5645851dfcb4609712cdEb7f7036a7Ee',
+  v3MigratorAddress: '0x6285b3cd9c739345917cb61B8F296c8969278102',
+  nonfungiblePositionManagerAddress: '0xdA97b2B4b99020AcB60b4077bBADE9Aa7bD4d73D',
+  tickLensAddress: '0x8C261313278Bf23F63fB7705C5607c3135083668',
+  swapRouter02Address: '0x90B84aE7A3e114027d12a7CD2B8292134b98a2F7',
+}
+
 export const CHAIN_TO_ADDRESSES_MAP: Record<SupportedChainsType, ChainAddresses> = {
   [ChainId.MAINNET]: MAINNET_ADDRESSES,
   [ChainId.OPTIMISM]: OPTIMISM_ADDRESSES,
@@ -634,6 +663,8 @@ export const CHAIN_TO_ADDRESSES_MAP: Record<SupportedChainsType, ChainAddresses>
   [ChainId.ROBINHOOD]: ROBINHOOD_ADDRESSES,
   [ChainId.INK]: INK_ADDRESSES,
   [ChainId.ELYSIUM]: ELYSIUM_ADDRESSES,
+  [ChainId.JOC_TESTNET]: JOC_TESTNET_ADDRESSES,
+  [ChainId.JOC_MAINNET]: JOC_MAINNET_ADDRESSES,
 }
 
 /* V3 Contract Addresses */
