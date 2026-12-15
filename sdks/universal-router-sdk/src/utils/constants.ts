@@ -746,9 +746,10 @@ export const CHAIN_CONFIGS: { [key: number]: ChainConfig } = {
   },
   // Japan Open Chain testnet / mainnet: x-swap's Universal Router v1.4.3. The x-swap web app already swaps
   // through it with universal-router-sdk 2.2.0 (the v1.2 encoding), so it is listed as V1_2.
-  // Universal Router v2.1 (V4_SWAP) is not deployed on these chains yet (x-gate-project/x-swap-ui#125).
-  // When it is, list it as V2_0, not V2_1_1: x-gate-project/x-swap-universal-router embeds v4-periphery
-  // 3779387, whose swap params have no minHopPriceX36 field, i.e. the V2_0 ABI.
+  // Universal Router v2.x (V4_SWAP) is not deployed on these chains yet (x-gate-project/x-swap-ui#125).
+  // The x-swap fork on the JOC sandbox pins v4-periphery 3779387, which matches no UniversalRouterVersion
+  // (its single-hop V4 params are V2_0, its multi-hop params carry maxHopSlippage). It will be rebased onto an
+  // upstream release first; list it here under that release's version.
   // No SwapProxy is deployed on JOC.
   // jocTestnet
   [10081]: {
