@@ -123,4 +123,38 @@ describe('addresses', () => {
       expect(WETH9[ChainId.ELYSIUM].symbol).toEqual('WHYPE')
     })
   })
+
+  describe('japan open chain', () => {
+    it('should return the x-swap v2 factory and router', () => {
+      expect(V2_FACTORY_ADDRESSES[ChainId.JOC_TESTNET]).toEqual('0x43bFE3948b41B045261E5A697bbfad00d8328130')
+      expect(V2_ROUTER_ADDRESSES[ChainId.JOC_TESTNET]).toEqual('0x1b84c21f79430d14B8c83f65a4F79E77fce6804E')
+      expect(V2_FACTORY_ADDRESSES[ChainId.JOC_MAINNET]).toEqual('0x936e3Dc5F46a0fE1BdE6dB255e97B88fB675fEC2')
+      expect(V2_ROUTER_ADDRESSES[ChainId.JOC_MAINNET]).toEqual('0x08D6AF48277f6C69709959F3f0034b4deD7b29Fd')
+    })
+
+    it('should return the x-swap v3 addresses', () => {
+      expect(V3_CORE_FACTORY_ADDRESSES[ChainId.JOC_TESTNET]).toEqual('0x5B7be42E224C3d800aa0d1a2422f8a46691d0Eb8')
+      expect(QUOTER_ADDRESSES[ChainId.JOC_TESTNET]).toEqual('0x821E3d24071b3305dbaccDA214828C173e01E9aB')
+      expect(SWAP_ROUTER_02_ADDRESSES(ChainId.JOC_TESTNET)).toEqual('0x09814928595C957127C44f05B6AE7e27f032d288')
+      expect(V3_CORE_FACTORY_ADDRESSES[ChainId.JOC_MAINNET]).toEqual('0x20A49214692A43CF6223b119385af63a21BdF4F7')
+      expect(QUOTER_ADDRESSES[ChainId.JOC_MAINNET]).toEqual('0x0F1f1a4e5645851dfcb4609712cdEb7f7036a7Ee')
+      expect(SWAP_ROUTER_02_ADDRESSES(ChainId.JOC_MAINNET)).toEqual('0x90B84aE7A3e114027d12a7CD2B8292134b98a2F7')
+    })
+
+    it('should have no v4 addresses until v4 is deployed on JOC', () => {
+      for (const chainId of [ChainId.JOC_TESTNET, ChainId.JOC_MAINNET]) {
+        expect(CHAIN_TO_ADDRESSES_MAP[chainId].v4PoolManagerAddress).toBeUndefined()
+        expect(CHAIN_TO_ADDRESSES_MAP[chainId].v4PositionManagerAddress).toBeUndefined()
+        expect(CHAIN_TO_ADDRESSES_MAP[chainId].v4StateView).toBeUndefined()
+        expect(CHAIN_TO_ADDRESSES_MAP[chainId].v4QuoterAddress).toBeUndefined()
+      }
+    })
+
+    it('should wrap JOCT as WJOCT and JOC as WJOC', () => {
+      expect(WETH9[ChainId.JOC_TESTNET].address).toEqual('0x8B85219c0767Ce4FA5ae5944d71aB4a3De27090d')
+      expect(WETH9[ChainId.JOC_TESTNET].symbol).toEqual('WJOCT')
+      expect(WETH9[ChainId.JOC_MAINNET].address).toEqual('0x03527b82f384184097295fc60be0B59B8FE06E00')
+      expect(WETH9[ChainId.JOC_MAINNET].symbol).toEqual('WJOC')
+    })
+  })
 })

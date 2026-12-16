@@ -39,6 +39,8 @@ export enum ChainId {
   ROBINHOOD = 4663,
   INK = 57073,
   ELYSIUM = 99901,
+  JOC_TESTNET = 10081,
+  JOC_MAINNET = 81,
 }
 
 /**
@@ -141,6 +143,8 @@ export const SUPPORTED_CHAINS = [
   ChainId.ROBINHOOD,
   ChainId.INK,
   ChainId.ELYSIUM,
+  ChainId.JOC_TESTNET,
+  ChainId.JOC_MAINNET,
 ] as const
 export type SupportedChainsType = (typeof SUPPORTED_CHAINS)[number]
 
@@ -154,4 +158,6 @@ export enum NativeCurrencyName {
   BNB = 'BNB',
   AVAX = 'AVAX',
   ROOTSTOCK = 'RBTC',
+  JOC = 'JOC',
+  JOCT = 'JOCT',
 }
