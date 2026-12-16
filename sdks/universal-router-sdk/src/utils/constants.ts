@@ -746,10 +746,8 @@ export const CHAIN_CONFIGS: { [key: number]: ChainConfig } = {
   },
   // Japan Open Chain testnet / mainnet: x-swap's Universal Router v1.4.3. The x-swap web app already swaps
   // through it with universal-router-sdk 2.2.0 (the v1.2 encoding), so it is listed as V1_2.
-  // Universal Router v2.x (V4_SWAP) is not deployed on these chains yet (x-gate-project/x-swap-ui#125).
-  // The x-swap fork on the JOC sandbox pins v4-periphery 3779387, which matches no UniversalRouterVersion
-  // (its single-hop V4 params are V2_0, its multi-hop params carry maxHopSlippage). It will be rebased onto an
-  // upstream release first; list it here under that release's version.
+  // Universal Router v2.x (V4_SWAP) is not deployed on these chains yet: JOC 81 / 10081 lack the Cancun opcodes
+  // (x-gate-project/x-swap-ui#114, #125). The x-swap fork is upstream 2.1.2, so it is listed as V2_1_2 once deployed.
   // No SwapProxy is deployed on JOC.
   // jocTestnet
   [10081]: {
@@ -770,6 +768,21 @@ export const CHAIN_CONFIGS: { [key: number]: ChainConfig } = {
       [UniversalRouterVersion.V1_2]: {
         address: '0x3BE964818eF0505e0b126673926224f921379E8A',
         creationBlock: 21612740,
+      },
+    },
+  },
+  // JOC sandbox (rpc-1.sandbox1.japanopenchain.org, Geth 1.16.8 with Cancun): x-swap's Universal Router 2.1.2
+  // (x-gate-project/x-swap-universal-router#5), deployed with v4 only: V2 / V3 and the Across SpokePool map to
+  // UnsupportedProtocol. Used to test the backend and the UI before JOC 81 / 10081 support v4 (x-gate-project/x-swap-ui#126).
+  // Chain id 1337 is also the Hardhat / Anvil local default: on such a local chain this entry names no contract.
+  // jocSandbox
+  [1337]: {
+    weth: '0x2d29009657e6e83581aA23d6d4D8D37Fa4c053CD',
+    nativeErc20BalanceAlias: false,
+    routerConfigs: {
+      [UniversalRouterVersion.V2_1_2]: {
+        address: '0xa3B15Ad6a07587F1460Bbcf4c37E8Ce6E1AE4660',
+        creationBlock: 33326219,
       },
     },
   },
