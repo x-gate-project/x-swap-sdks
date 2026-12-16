@@ -141,15 +141,17 @@ describe('Universal Router Constants', () => {
   })
 
   describe('V2_1_2', () => {
-    it('is deployed on every chain that has V2_1_1, plus MegaETH, Ink and Elysium', () => {
+    it('is deployed on every chain that has V2_1_1, plus MegaETH, Ink, Elysium and the JOC sandbox', () => {
       const with211 = chainIds.filter((id) => CHAIN_CONFIGS[id].routerConfigs[UniversalRouterVersion.V2_1_1])
       const with212 = chainIds.filter((id) => CHAIN_CONFIGS[id].routerConfigs[UniversalRouterVersion.V2_1_2])
-      expect(with212).to.have.lengthOf(25)
+      expect(with212).to.have.lengthOf(26)
       // every 2.1.1 chain got 2.1.2. MegaETH never had a 2.1.1, Ink's was an alias to
-      // v2.2.0 that has since been removed, and Elysium launched on 2.1.2, so all three
-      // have 2.1.2 without 2.1.1.
+      // v2.2.0 that has since been removed, Elysium launched on 2.1.2, and x-swap's JOC sandbox
+      // router is a 2.1.2 fork, so all four have 2.1.2 without 2.1.1.
       expect(with211.filter((id) => !with212.includes(id))).to.deep.equal([])
+      // ascending: numeric object keys iterate in that order
       expect(with212.filter((id) => !with211.includes(id))).to.deep.equal([
+        1337,
         MEGAETH_CHAIN_ID,
         INK_CHAIN_ID,
         ELYSIUM_CHAIN_ID,
@@ -257,6 +259,28 @@ describe('Universal Router Constants', () => {
         )
         expect(() => SWAP_PROXY_ADDRESS(chainId)).to.throw(`SwapProxy not configured for chain ${chainId}`)
       }
+    })
+  })
+
+  describe('JOC sandbox', () => {
+    it('should return the x-swap Universal Router 2.1.2 as V2_1_2', () => {
+      expect(UNIVERSAL_ROUTER_ADDRESS(UniversalRouterVersion.V2_1_2, 1337)).to.equal(
+        '0xa3B15Ad6a07587F1460Bbcf4c37E8Ce6E1AE4660'
+      )
+      expect(UNIVERSAL_ROUTER_CREATION_BLOCK(UniversalRouterVersion.V2_1_2, 1337)).to.equal(33326219)
+    })
+
+    it('should return WJOCT', () => {
+      expect(WETH_ADDRESS(1337)).to.equal('0x2d29009657e6e83581aA23d6d4D8D37Fa4c053CD')
+    })
+
+    it('should throw for every other router version and for SwapProxy', () => {
+      for (const version of [UniversalRouterVersion.V1_2, UniversalRouterVersion.V2_0, UniversalRouterVersion.V2_1_1]) {
+        expect(() => UNIVERSAL_ROUTER_ADDRESS(version, 1337)).to.throw(
+          `Universal Router version ${version} not deployed on chain 1337`
+        )
+      }
+      expect(() => SWAP_PROXY_ADDRESS(1337)).to.throw('SwapProxy not configured for chain 1337')
     })
   })
 
