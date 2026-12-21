@@ -265,9 +265,9 @@ describe('Universal Router Constants', () => {
   describe('JOC sandbox', () => {
     it('should return the x-swap Universal Router 2.1.2 as V2_1_2', () => {
       expect(UNIVERSAL_ROUTER_ADDRESS(UniversalRouterVersion.V2_1_2, 1337)).to.equal(
-        '0xa3B15Ad6a07587F1460Bbcf4c37E8Ce6E1AE4660'
+        '0x3a02EC29E060bC3a54b77F7D793E6e1F99a11fe0'
       )
-      expect(UNIVERSAL_ROUTER_CREATION_BLOCK(UniversalRouterVersion.V2_1_2, 1337)).to.equal(33326219)
+      expect(UNIVERSAL_ROUTER_CREATION_BLOCK(UniversalRouterVersion.V2_1_2, 1337)).to.equal(33342974)
     })
 
     it('should return WJOCT', () => {
