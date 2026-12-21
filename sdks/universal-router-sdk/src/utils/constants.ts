@@ -772,8 +772,9 @@ export const CHAIN_CONFIGS: { [key: number]: ChainConfig } = {
     },
   },
   // JOC sandbox (rpc-1.sandbox1.japanopenchain.org, Geth 1.16.8 with Cancun): x-swap's Universal Router 2.1.2
-  // (x-gate-project/x-swap-universal-router#5), deployed with v4 only: V2 / V3 and the Across SpokePool map to
-  // UnsupportedProtocol. Used to test the backend and the UI before JOC 81 / 10081 support v4 (x-gate-project/x-swap-ui#126).
+  // with V2 + V3 + V4 (x-gate-project/x-swap-ui#130). The Across SpokePool maps to UnsupportedProtocol. It replaces
+  // the v4-only router 0xa3B15Ad6a07587F1460Bbcf4c37E8Ce6E1AE4660. Used to test the backend and the UI before
+  // JOC 81 / 10081 support v4 (x-gate-project/x-swap-ui#126).
   // Chain id 1337 is also the Hardhat / Anvil local default: on such a local chain this entry names no contract.
   // jocSandbox
   [1337]: {
@@ -781,8 +782,8 @@ export const CHAIN_CONFIGS: { [key: number]: ChainConfig } = {
     nativeErc20BalanceAlias: false,
     routerConfigs: {
       [UniversalRouterVersion.V2_1_2]: {
-        address: '0xa3B15Ad6a07587F1460Bbcf4c37E8Ce6E1AE4660',
-        creationBlock: 33326219,
+        address: '0x3a02EC29E060bC3a54b77F7D793E6e1F99a11fe0',
+        creationBlock: 33342974,
       },
     },
   },
