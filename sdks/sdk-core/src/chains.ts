@@ -41,6 +41,8 @@ export enum ChainId {
   ELYSIUM = 99901,
   JOC_TESTNET = 10081,
   JOC_MAINNET = 81,
+  // Also the Hardhat / Anvil local default chain id
+  JOC_SANDBOX = 1337,
 }
 
 /**
@@ -145,6 +147,7 @@ export const SUPPORTED_CHAINS = [
   ChainId.ELYSIUM,
   ChainId.JOC_TESTNET,
   ChainId.JOC_MAINNET,
+  ChainId.JOC_SANDBOX,
 ] as const
 export type SupportedChainsType = (typeof SUPPORTED_CHAINS)[number]
 

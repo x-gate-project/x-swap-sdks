@@ -74,6 +74,7 @@ export const V2_FACTORY_ADDRESSES: AddressMap = {
   [ChainId.ELYSIUM]: '0xBbBcC62853a5fA27b93d6Bab3E6F7ce841E25Df2',
   [ChainId.JOC_TESTNET]: '0x43bFE3948b41B045261E5A697bbfad00d8328130',
   [ChainId.JOC_MAINNET]: '0x936e3Dc5F46a0fE1BdE6dB255e97B88fB675fEC2',
+  [ChainId.JOC_SANDBOX]: '0xcb4d9616a02042081906dFbaB3daf8695a1c3245',
 }
 /**
  * @deprecated use V2_ROUTER_ADDRESSES instead
@@ -106,6 +107,7 @@ export const V2_ROUTER_ADDRESSES: AddressMap = {
   [ChainId.ELYSIUM]: '0xE783DE89a7F0408687f051e3E6D0BEb62719EbAd',
   [ChainId.JOC_TESTNET]: '0x1b84c21f79430d14B8c83f65a4F79E77fce6804E',
   [ChainId.JOC_MAINNET]: '0x08D6AF48277f6C69709959F3f0034b4deD7b29Fd',
+  [ChainId.JOC_SANDBOX]: '0xa2422BefAdc683a22EED7DbF7007028F0790176E',
 }
 
 // Networks that share most of the same addresses i.e. Mainnet, Goerli, Optimism, Arbitrum, Polygon
@@ -603,7 +605,7 @@ const ELYSIUM_ADDRESSES: ChainAddresses = {
 // Japan Open Chain (x-swap V2/V3 deployments).
 // V4 is not deployed on JOC testnet / mainnet yet: both chains lack the Cancun opcodes V4 needs
 // (x-gate-project/x-swap-ui#114). Fill v4PoolManagerAddress, v4PositionManagerAddress, v4StateView and
-// v4QuoterAddress after the deploy (x-gate-project/x-swap-ui#125, #126). Until then, V4 helpers have no
+// v4QuoterAddress after the deploy (x-gate-project/x-swap-ui#125, #143). Until then, V4 helpers have no
 // addresses for these chains, so they cannot route through V4 here.
 const JOC_TESTNET_ADDRESSES: ChainAddresses = {
   v3CoreFactoryAddress: '0x5B7be42E224C3d800aa0d1a2422f8a46691d0Eb8',
@@ -623,6 +625,24 @@ const JOC_MAINNET_ADDRESSES: ChainAddresses = {
   nonfungiblePositionManagerAddress: '0xdA97b2B4b99020AcB60b4077bBADE9Aa7bD4d73D',
   tickLensAddress: '0x8C261313278Bf23F63fB7705C5607c3135083668',
   swapRouter02Address: '0x90B84aE7A3e114027d12a7CD2B8292134b98a2F7',
+}
+
+// JOC sandbox (rpc-1.sandbox1.japanopenchain.org, Cancun enabled): x-swap V2, V3 and V4 test deployments
+// (x-gate-project/x-swap-ui#121, #130). Chain id 1337 is also the Hardhat / Anvil local default: these addresses
+// have no code on such a local chain.
+const JOC_SANDBOX_ADDRESSES: ChainAddresses = {
+  v3CoreFactoryAddress: '0xd9512C8b1f1F194C71b2BfDe8ef598Bced4D780f',
+  multicallAddress: '0x61BB3360Eee6B41b1002dD997121536841CFBaC2',
+  quoterAddress: '0x27d1C5A1AedE31AcBd0CB2ED64b2876fd1B5F928',
+  v3MigratorAddress: '0x950146e60138Eeac35CD36D965ce0B5d8312BA07',
+  nonfungiblePositionManagerAddress: '0x7B831E2a51F5B99D1254931Fb3B531620B08af31',
+  tickLensAddress: '0x09cE96cc422b07C52D5d5fbA27bCb649fC062886',
+  swapRouter02Address: '0x0a3a860b8a66c35EDc2FB8b1EBdC616fde2c21D8',
+
+  v4PoolManagerAddress: '0x39ef05622E24E5e9201F03043FbEbE9Cae886229',
+  v4PositionManagerAddress: '0xADcd34Ae3a2e3282524e734e38510084bB14B902',
+  v4StateView: '0x4B6B493AaC291384A9b4886E212e717c1c8c6899',
+  v4QuoterAddress: '0x4F765e452E44761A0e19264707E1ed32564F49Bb',
 }
 
 export const CHAIN_TO_ADDRESSES_MAP: Record<SupportedChainsType, ChainAddresses> = {
@@ -665,6 +685,7 @@ export const CHAIN_TO_ADDRESSES_MAP: Record<SupportedChainsType, ChainAddresses>
   [ChainId.ELYSIUM]: ELYSIUM_ADDRESSES,
   [ChainId.JOC_TESTNET]: JOC_TESTNET_ADDRESSES,
   [ChainId.JOC_MAINNET]: JOC_MAINNET_ADDRESSES,
+  [ChainId.JOC_SANDBOX]: JOC_SANDBOX_ADDRESSES,
 }
 
 /* V3 Contract Addresses */

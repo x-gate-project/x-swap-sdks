@@ -141,7 +141,22 @@ describe('addresses', () => {
       expect(SWAP_ROUTER_02_ADDRESSES(ChainId.JOC_MAINNET)).toEqual('0x90B84aE7A3e114027d12a7CD2B8292134b98a2F7')
     })
 
-    it('should have no v4 addresses until v4 is deployed on JOC', () => {
+    it('should return the x-swap v2, v3 and v4 addresses on the sandbox', () => {
+      expect(ChainId.JOC_SANDBOX).toEqual(1337)
+      expect(V2_FACTORY_ADDRESSES[ChainId.JOC_SANDBOX]).toEqual('0xcb4d9616a02042081906dFbaB3daf8695a1c3245')
+      expect(V2_ROUTER_ADDRESSES[ChainId.JOC_SANDBOX]).toEqual('0xa2422BefAdc683a22EED7DbF7007028F0790176E')
+      expect(V3_CORE_FACTORY_ADDRESSES[ChainId.JOC_SANDBOX]).toEqual('0xd9512C8b1f1F194C71b2BfDe8ef598Bced4D780f')
+      expect(QUOTER_ADDRESSES[ChainId.JOC_SANDBOX]).toEqual('0x27d1C5A1AedE31AcBd0CB2ED64b2876fd1B5F928')
+      expect(SWAP_ROUTER_02_ADDRESSES(ChainId.JOC_SANDBOX)).toEqual('0x0a3a860b8a66c35EDc2FB8b1EBdC616fde2c21D8')
+
+      const addresses = CHAIN_TO_ADDRESSES_MAP[ChainId.JOC_SANDBOX]
+      expect(addresses.v4PoolManagerAddress).toEqual('0x39ef05622E24E5e9201F03043FbEbE9Cae886229')
+      expect(addresses.v4PositionManagerAddress).toEqual('0xADcd34Ae3a2e3282524e734e38510084bB14B902')
+      expect(addresses.v4StateView).toEqual('0x4B6B493AaC291384A9b4886E212e717c1c8c6899')
+      expect(addresses.v4QuoterAddress).toEqual('0x4F765e452E44761A0e19264707E1ed32564F49Bb')
+    })
+
+    it('should have no v4 addresses until v4 is deployed on JOC testnet / mainnet', () => {
       for (const chainId of [ChainId.JOC_TESTNET, ChainId.JOC_MAINNET]) {
         expect(CHAIN_TO_ADDRESSES_MAP[chainId].v4PoolManagerAddress).toBeUndefined()
         expect(CHAIN_TO_ADDRESSES_MAP[chainId].v4PositionManagerAddress).toBeUndefined()
@@ -155,6 +170,8 @@ describe('addresses', () => {
       expect(WETH9[ChainId.JOC_TESTNET].symbol).toEqual('WJOCT')
       expect(WETH9[ChainId.JOC_MAINNET].address).toEqual('0x03527b82f384184097295fc60be0B59B8FE06E00')
       expect(WETH9[ChainId.JOC_MAINNET].symbol).toEqual('WJOC')
+      expect(WETH9[ChainId.JOC_SANDBOX].address).toEqual('0x2d29009657e6e83581aA23d6d4D8D37Fa4c053CD')
+      expect(WETH9[ChainId.JOC_SANDBOX].symbol).toEqual('WJOCT')
     })
   })
 })

@@ -40,7 +40,8 @@ export const WETH9: { [chainId: number]: Token } = {
   57073: new Token(57073, '0x4200000000000000000000000000000000000006', 18, 'WETH', 'Wrapped Ether'),
   // Elysium's gas token is HYPE, so its wrapped native is WHYPE
   99901: new Token(99901, '0xbA876237B0F021A6c6D852d6c26E107997cC5E81', 18, 'WHYPE', 'Wrapped HYPE'),
-  // Japan Open Chain: the gas token is JOC (JOCT on testnet)
+  // Japan Open Chain: the gas token is JOC (JOCT on testnet and sandbox)
   10081: new Token(10081, '0x8B85219c0767Ce4FA5ae5944d71aB4a3De27090d', 18, 'WJOCT', 'Wrapped JOCT'),
   81: new Token(81, '0x03527b82f384184097295fc60be0B59B8FE06E00', 18, 'WJOC', 'Wrapped JOC'),
+  1337: new Token(1337, '0x2d29009657e6e83581aA23d6d4D8D37Fa4c053CD', 18, 'WJOCT', 'Wrapped JOCT'),
 }
